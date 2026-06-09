@@ -1,0 +1,329 @@
+# Cyborg Landing Page — Figma Design Prompt
+
+## Project Brief
+
+**Product:** NEXUS-7 — a fictional cybernetic augmentation company (or adapt to your real product)
+**Audience:** Tech-forward early adopters, sci-fi enthusiasts, transhumanists
+**Page Job:** Convert visitors into waitlist sign-ups / product pre-orders
+**Aesthetic Direction:** Post-human precision — cold, surgical beauty with raw machine tension underneath
+
+---
+
+## Design Tokens
+
+### Color Palette
+
+| Name | Hex | Usage |
+|------|-----|-------|
+| Void Black | `#080A0F` | Page background, primary surface |
+| Neural Dark | `#0D1117` | Card backgrounds, secondary surface |
+| Circuit Grey | `#1A1F2E` | Borders, subtle dividers |
+| Chromium | `#B8C4D4` | Body text, secondary labels |
+| Titanium White | `#E8EDF5` | Primary headings, high-contrast text |
+| Pulse Cyan | `#00D4FF` | Primary accent — CTAs, active states, glows |
+| Bio Red | `#FF2D55` | Warning indicators, data pulse, danger states |
+| Neural Green | `#00FF88` | Status online, success, bio-metric readouts |
+| Oxidized Gold | `#C9A84C` | Tier badges, premium indicators |
+
+### Typography
+
+| Role | Typeface | Weight | Notes |
+|------|----------|--------|-------|
+| Display / Hero | **Rajdhani** or **Orbitron** | 700–900 | All-caps, tracked out +200, feels like an HUD readout |
+| Body / Content | **Inter** | 400/500 | Neutral, readable — contrasts display face |
+| Monospace / Data | **JetBrains Mono** | 400 | Used for numbers, percentages, system labels, code snippets |
+| Eyebrow / Label | **Rajdhani** | 500 | 11–12px, letter-spacing +300, all-caps, `Pulse Cyan` color |
+
+**Type Scale:**
+- Hero H1: 72–96px / Orbitron 900
+- H2 Section: 48px / Orbitron 700
+- H3 Card title: 24px / Rajdhani 700
+- Body: 16px / Inter 400, line-height 1.7
+- Caption/Label: 12px / JetBrains Mono 400
+
+### Spacing System (8pt grid)
+- Base unit: 8px
+- Section vertical padding: 120px top/bottom
+- Component gap: 24px, 32px, 48px
+- Max content width: 1280px
+
+### Border Radius
+- Cards: 2px (sharp, almost zero — mechanical feel)
+- Buttons: 2px
+- Tags/badges: 2px
+- **No soft rounded corners anywhere** — rigidity is intentional
+
+---
+
+## Signature Element
+
+**The HUD Overlay System** — every section has a faint heads-up-display underlay: fine grid lines (1px, 4% opacity), corner bracket accents (L-shaped, `Pulse Cyan`), and small monospace coordinate labels like `[X:0048 Y:0120]` scattered at section edges. This creates the illusion that you're viewing the page through a cyborg's optical interface. It must be subtle — decorative, not distracting.
+
+---
+
+## Page Structure
+
+### 1. Navigation Bar
+- **Left:** Logo — wordmark in Orbitron + small hexagonal icon with scan-line animation
+- **Center:** Navigation links: `SYSTEMS / AUGMENTS / DATA / PROTOCOL`
+- **Right:** `[INITIALIZE]` CTA button — cyan border, transparent fill, monospace text
+- **Style:** Frosted glass effect (`backdrop-filter: blur`), `Circuit Grey` top border, sticky on scroll
+- **Detail:** A thin `Pulse Cyan` 1px progress indicator line sits at the very top of the viewport
+
+---
+
+### 2. Hero Section
+
+**Layout:** Full viewport height. Asymmetric two-column — 55% left text, 45% right visual
+
+**Left Column:**
+- Eyebrow label: `◈ NEXUS-7 AUGMENTATION SYSTEM / BUILD 4.2.1`
+- Hero H1 (3 lines):
+  ```
+  HUMAN
+  REIMAGINED.
+  ENHANCED.
+  ```
+  — "REIMAGINED" uses a glitch/chromatic aberration text effect (achieved via CSS `text-shadow` offsets in red and cyan, or Figma smart animate)
+- Subheadline (Inter 18px): "The boundary between organic and machine was never a limitation. It was an invitation."
+- Two CTAs side-by-side:
+  - Primary: `[REQUEST ACCESS]` — filled `Pulse Cyan`, black text
+  - Secondary: `[VIEW SCHEMATICS]` — transparent, `Pulse Cyan` border + text
+- Below CTAs: Three micro-stats in `JetBrains Mono`:
+  ```
+  247,000  UNITS DEPLOYED
+  99.7%    UPTIME RECORDED
+  0.3ms    NEURAL LATENCY
+  ```
+
+**Right Column:**
+- Central image/illustration: a cyborg figure or mechanical eye rendered in dark blues/cyans with dramatic lighting
+- Overlaid HUD elements:
+  - Rotating scanning ring animation
+  - Small targeting crosshairs at key anatomy points
+  - Readout labels: `[NEURAL LINK: ACTIVE]`, `[CORE TEMP: 36.6°C]`, `[SYNC: 100%]`
+  - A vertical waveform/EEG bar on the right edge in `Neural Green`
+
+**Background:**
+- `Void Black` base
+- Radial gradient bloom behind figure: `Pulse Cyan` at 5% opacity
+- Fine dot grid pattern (2px dots, 32px spacing, 6% opacity)
+
+---
+
+### 3. System Specs Strip (Full-width marquee)
+
+A horizontally scrolling ticker band between hero and features:
+```
+◈ TITANIUM ALLOY EXOSKELETON  ◈  QUANTUM NEURAL INTERFACE  ◈  BIO-SYNC PROTOCOL v4.2  ◈  ZERO-LAG SENSORY RELAY  ◈
+```
+- Background: `#0D1117` with `Pulse Cyan` 1px top and bottom borders
+- Text: `JetBrains Mono` 13px, `Chromium` color
+- Scrolls left continuously, slow speed
+
+---
+
+### 4. Core Systems / Features Section
+
+**Eyebrow:** `◈ CORE SYSTEMS`
+**H2:** `ENGINEERED FOR WHAT COMES NEXT`
+
+**Layout:** 3-column card grid
+
+**Each card contains:**
+- Top-left: `[SYS-01]` label in `JetBrains Mono`, `Pulse Cyan`
+- Icon: Line-art icon, 32px, `Pulse Cyan` (neural chip, eye lens, bone structure, etc.)
+- Title: Rajdhani 700, 20px, `Titanium White`
+- Body: Inter 400, 15px, `Chromium`
+- Bottom: A thin progress/charge bar — animated on scroll, fills left to right in `Pulse Cyan`
+- Card border: 1px `Circuit Grey`, left border 2px `Pulse Cyan` (accent edge)
+- On hover: Subtle cyan glow box-shadow, card lifts 4px
+
+**6 Cards:**
+1. `NEURAL SYNC` — Direct-to-cortex interface with 0.3ms latency
+2. `OPTICAL ARRAY` — 240Hz visual processing with thermal and UV overlays
+3. `EXOSKELETON FRAME` — Titanium-carbon composite, 40% weight reduction
+4. `BIO-REGULATOR` — Autonomous hormone and metabolic optimization
+5. `THREAT ANALYSIS` — Real-time environment scanning and risk scoring
+6. `REMOTE OPS` — Encrypted telemetry and remote firmware updates
+
+---
+
+### 5. Data / Stats Section
+
+**Full-width dark panel — `Neural Dark` background**
+
+**Layout:** 4 large stats centered horizontally, separated by 1px `Circuit Grey` vertical dividers
+
+Each stat:
+- Large number: Orbitron 900, 64px, `Pulse Cyan`
+- Plus a small animated count-up on scroll-enter
+- Label: Rajdhani 500, 13px, all-caps, `Chromium`
+- Sub-label: JetBrains Mono 11px, `Bio Red` or `Neural Green` for status indicator
+
+```
+247,000          99.7%           0.3ms            4.2B
+UNITS ACTIVE     UPTIME          SYNC LATENCY     NEURONS MAPPED
+● LIVE           ▲ +0.1%         ◈ RECORD LOW     ◈ AND COUNTING
+```
+
+**Background detail:** Very faint horizontal scan lines across the full panel (alternating 1px bands at 3% opacity) — like an old CRT monitor
+
+---
+
+### 6. Augmentation Showcase / Interactive Selector
+
+**Eyebrow:** `◈ AUGMENTATION CATALOG`
+**H2:** `CHOOSE YOUR UPGRADE PATH`
+
+**Layout:** Left sidebar tab list + right large preview panel
+
+**Left — Tab list (stacked vertical):**
+- 4 options: `NEURAL`, `OPTICAL`, `SKELETAL`, `DERMAL`
+- Active tab: `Pulse Cyan` left border 3px, background `Circuit Grey`, text `Titanium White`
+- Inactive: no border, text `Chromium`
+- Each tab has a small icon + name + `JetBrains Mono` SKU like `#NX-441`
+
+**Right — Preview panel:**
+- Large product image / schematic illustration
+- Overlaid annotation callouts — thin lines pointing to parts with labels
+- Spec sheet on the right: a mini table in `JetBrains Mono`
+- Bottom: `[ADD TO BUILD]` CTA button
+
+---
+
+### 7. Testimonials / Field Reports
+
+**Eyebrow:** `◈ FIELD REPORTS`
+**H2:** `OPERATORS SPEAK`
+
+**Layout:** 3 cards in a row, horizontal scroll on mobile
+
+Each card:
+- Top: Bio-metric avatar (abstract, not photo — geometric shape in `Pulse Cyan`)
+- Quote in Inter italic, `Chromium`
+- Bottom row: Name in Rajdhani, Role in JetBrains Mono small-caps, and a `Neural Green` dot + `ACTIVE` status
+- Card: `Neural Dark` bg, 1px `Circuit Grey` border, 2px `Oxidized Gold` top border (differentiator)
+
+---
+
+### 8. Waitlist / CTA Section
+
+**Full bleed section — the most visually striking**
+
+**Background:**
+- `Void Black` base
+- Large radial glow in `Pulse Cyan` (center, 30% spread, 8% opacity)
+- HUD corner brackets on all 4 corners of the section
+- Faint concentric circle rings emanating from center
+
+**Content (centered):**
+- System alert tag: `⚠ ENROLLMENT WINDOW OPEN — LIMITED ALLOCATION`
+- H2: `INITIALIZE YOUR AUGMENTATION`
+- Subtext: "Registration closes when capacity fills. 247 slots remaining."
+- Email input field: `Circuit Grey` border, monospace placeholder text `ENTER NEURAL ID (EMAIL)`
+- Submit button: Full `Pulse Cyan` fill, `[SUBMIT REQUEST]`, Rajdhani 700
+- Below: small text `ENCRYPTED • GDPR COMPLIANT • NO SPAM PROTOCOL ACTIVE`
+
+---
+
+### 9. Footer
+
+**Layout:** 4-column grid
+
+- Col 1: Logo + tagline + social icons (minimal line icons)
+- Col 2: `SYSTEMS` links
+- Col 3: `PROTOCOL` links
+- Col 4: `CONNECT` — contact info in JetBrains Mono
+
+**Bottom bar:**
+- `©2026 NEXUS-7 CORP. ALL AUGMENTATION RIGHTS RESERVED.`
+- Right side: `BUILD v4.2.1 / RUNTIME STABLE / ◈ ALL SYSTEMS NOMINAL` in JetBrains Mono, `Neural Green`
+
+---
+
+## Figma-Specific Instructions
+
+### Auto Layout
+- Use Auto Layout on every component — cards, nav, buttons, stat blocks
+- Set horizontal padding: 24px, vertical: 20px for cards
+- Gap between elements: 16px default, 32px between major blocks
+
+### Components to Build
+1. `Button/Primary` — Cyan fill, variants: Default / Hover / Disabled
+2. `Button/Ghost` — Transparent, cyan border, variants: Default / Hover
+3. `Card/Feature` — Feature card with icon, title, body, progress bar
+4. `NavBar` — Auto Layout, desktop + mobile variants
+5. `HUD/CornerBracket` — Reusable L-shaped bracket component, 2 sizes
+6. `HUD/StatReadout` — Label + value in mono, colored status dot
+7. `Tag/SystemLabel` — Eyebrow tag component, cyan + dark bg
+8. `Testimonial/Card` — Quote card with avatar and status
+
+### Variants & States
+- Every interactive component needs: Default, Hover, Active, Disabled states
+- Use Figma's Component Properties for boolean toggles (e.g., "Has Icon": true/false)
+
+### Design Tokens (Figma Variables)
+Set up a local Variables collection:
+- `color/bg/primary` → `#080A0F`
+- `color/bg/secondary` → `#0D1117`
+- `color/accent/cyan` → `#00D4FF`
+- `color/accent/red` → `#FF2D55`
+- `color/accent/green` → `#00FF88`
+- `color/text/primary` → `#E8EDF5`
+- `color/text/secondary` → `#B8C4D4`
+- `color/border/subtle` → `#1A1F2E`
+
+### Grids & Frames
+- Desktop frame: 1440 × 900 (auto height)
+- Tablet: 768px wide
+- Mobile: 390px wide (iPhone 14 Pro)
+- Desktop grid: 12 columns, 80px margin, 24px gutter
+- Mobile grid: 4 columns, 20px margin, 16px gutter
+
+### Prototype Interactions
+- Nav CTA → Scroll to Waitlist section
+- Feature tab click → Tab panel swap (Smart Animate)
+- Card hover → Shadow glow micro-interaction
+- Hero CTA → Modal or inline form reveal
+- Stat numbers: Animate from 0 on scroll-enter (prototype scroll trigger)
+
+### Plugin Recommendations
+- **Unsplash** — for placeholder cyborg/tech imagery
+- **Iconify** — for system icons (use `lucide` or `tabler` icon sets)
+- **Google Fonts** — pull in Orbitron, Rajdhani, Inter, JetBrains Mono
+- **Noise & Texture** — for subtle film grain on hero bg
+- **Blobs / Mesh Gradient** — for background glow effects
+
+---
+
+## Visual Mood Reference Keywords
+*(for image search / moodboard)*
+
+```
+cyborg HUD interface UI dark
+biomechanical schematic blueprint aesthetic
+sci-fi terminal readout screen
+neural implant visualization concept art
+mechanical eye augmentation dark theme
+transhumanist poster design
+industrial typography dark minimal
+Ghost in the Shell UI aesthetic
+```
+
+---
+
+## What Makes This Design Distinct
+
+| Generic Cyberpunk | This Design |
+|---|---|
+| Neon purple + hot pink | Clinical cyan + bio red — surgical, not garish |
+| Scattered glitch effects everywhere | Glitch used ONCE, on the hero headline only |
+| Rounded futuristic buttons | Zero-radius, mechanical precision edges |
+| Abstract tech background | Diegetic HUD — the page IS the interface |
+| Multiple loud accent colors | One dominant accent (cyan), two sparingly (red, green) |
+| Dense heavy-metal textures | Airy void black — tension through emptiness |
+
+---
+
+*Build the mobile layout after desktop. Mirror the HUD aesthetic but simplify: remove coordinate labels, reduce grid overlay opacity, stack all columns, keep the corner bracket motif on hero only.*
